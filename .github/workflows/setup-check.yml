@@ -1,0 +1,21 @@
+name: Setup Check
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  setup:
+    name: Verify repository setup
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Confirm setup
+        run: |
+          echo "Repository is connected and GitHub Actions is ready."
+          git status --short
